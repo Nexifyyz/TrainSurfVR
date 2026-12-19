@@ -8,8 +8,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download project
+      - name: Checkout project
         uses: actions/checkout@v4
+
+      - name: Check project files
+        run: |
+          echo "Current directory:"
+          pwd
+          echo "Files:"
+          ls -la
+          echo "Finding Godot project:"
+          find . -name project.godot
+          test -f "$GITHUB_WORKSPACE/project.godot"
 
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@v1
@@ -19,17 +29,21 @@ jobs:
 
       - name: Install Android export templates
         run: |
-          mkdir -p ~/.local/share/godot/export_templates
+          mkdir -p ~/.local/share/godot/export_templates/4.4.1.stable
           wget https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz
           unzip Godot_v4.4.1-stable_export_templates.tpz -d /tmp/templates
-          mkdir -p ~/.local/share/godot/export_templates/4.4.1.stable
           cp /tmp/templates/templates/* ~/.local/share/godot/export_templates/4.4.1.stable/
 
+      - name: Import project
+        run: |
+          godot --headless --path "$GITHUB_WORKSPACE" --editor --quit
+
       - name: Build APK
-        run: godot --headless --path . --export-debug "Android" TrainSurfVR.apk
+        run: |
+          godot --headless --path "$GITHUB_WORKSPACE" --export-debug "Android" "$GITHUB_WORKSPACE/TrainSurfVR.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: TrainSurfVR-Quest-APK
-          path: TrainSurfVR.apk 
+          path: TrainSurfVR.apk
