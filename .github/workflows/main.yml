@@ -11,14 +11,10 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Check project files
+      - name: Check project
         run: |
-          echo "Current directory:"
-          pwd
-          echo "Files:"
-          ls -la
-          echo "Finding Godot project:"
-          find . -name project.godot
+          echo "Repository: $GITHUB_WORKSPACE"
+          find "$GITHUB_WORKSPACE" -name project.godot
           test -f "$GITHUB_WORKSPACE/project.godot"
 
       - name: Setup Godot
@@ -27,7 +23,7 @@ jobs:
           version: 4.4.1
           use-dotnet: false
 
-      - name: Install Android export templates
+      - name: Install export templates
         run: |
           mkdir -p ~/.local/share/godot/export_templates/4.4.1.stable
           wget https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz
@@ -36,7 +32,7 @@ jobs:
 
       - name: Import project
         run: |
-          godot --headless --path "$GITHUB_WORKSPACE" --export-debug "Android" TrainSurfVR.apk
+          godot --headless --path "$GITHUB_WORKSPACE" --editor --quit
 
       - name: Build APK
         run: |
