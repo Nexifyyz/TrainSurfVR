@@ -1,0 +1,26 @@
+[gd_resource type="OpenXRActionMap" format=3]
+
+[resource]
+action_sets = [{
+"actions": [{
+"action_type": 1,
+"localized_name": "Move",
+"name": "move",
+"toplevel_paths": PackedStringArray("/user/hand/left")
+}, {
+"action_type": 1,
+"localized_name": "Turn",
+"name": "turn",
+"toplevel_paths": PackedStringArray("/user/hand/right")
+}, {
+"action_type": 0,
+"localized_name": "Grab",
+"name": "grab",
+"toplevel_paths": PackedStringArray("/user/hand/left", "/user/hand/right")
+}, {
+"action_type": 0,
+"localized_name": "Jump",
+"name": "jump",
+"toplevel_paths": PackedStringArray("/user/hand/right")
+}]
+}]
