@@ -36,7 +36,7 @@ jobs:
 
       - name: Import project
         run: |
-          godot --headless --path "$GITHUB_WORKSPACE" --editor --quit
+          godot --headless --path "$GITHUB_WORKSPACE" --export-debug "Android" TrainSurfVR.apk
 
       - name: Build APK
         run: |
