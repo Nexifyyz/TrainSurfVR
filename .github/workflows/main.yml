@@ -1,0 +1,35 @@
+name: Build Train Surf VR for Quest
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          version: 4.4.1
+          use-dotnet: false
+
+      - name: Install Android export templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates
+          wget https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz
+          unzip Godot_v4.4.1-stable_export_templates.tpz -d /tmp/templates
+          mkdir -p ~/.local/share/godot/export_templates/4.4.1.stable
+          cp /tmp/templates/templates/* ~/.local/share/godot/export_templates/4.4.1.stable/
+
+      - name: Build APK
+        run: godot --headless --path . --export-debug "Android" TrainSurfVR.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: TrainSurfVR-Quest-APK
+          path: TrainSurfVR.apk 
